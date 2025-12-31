@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stopwatch Application</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+.container{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    text-align:center;
+    width:320px;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#display{
+    font-size:40px;
+    margin-bottom:25px;
+    font-weight:bold;
+}
+
+/* Buttons */
+.buttons{
+    display:flex;
+    justify-content:space-between;
+}
+
+button{
+    flex:1;
+    margin:0 5px;
+    padding:12px;
+    font-size:16px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.start{ background:#4CAF50; color:white; }
+.stop{ background:#f44336; color:white; }
+.reset{ background:#2196F3; color:white; }
+
+button:hover{
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Stopwatch</h1>
+    <div id="display">00:00:00</div>
+
+    <div class="buttons">
+        <button class="start" onclick="start()">Start</button>
+        <button class="stop" onclick="stop()">Stop</button>
+        <button class="reset" onclick="reset()">Reset</button>
+    </div>
+</div>
+
+<script>
+let timer = null;
+let seconds = 0;
+let minutes = 0;
+let hours = 0;
+
+/* Start stopwatch */
+function start(){
+    if(timer !== null) return;
+
+    timer = setInterval(()=>{
+        seconds++;
+
+        if(seconds === 60){
+            seconds = 0;
+            minutes++;
+        }
+
+        if(minutes === 60){
+            minutes = 0;
+            hours++;
+        }
+
+        document.getElementById("display").innerText =
+            (hours < 10 ? "0"+hours : hours) + ":" +
+            (minutes < 10 ? "0"+minutes : minutes) + ":" +
+            (seconds < 10 ? "0"+seconds : seconds);
+    },1000);
+}
+
+/* Stop stopwatch */
+function stop(){
+    clearInterval(timer);
+    timer = null;
+}
+
+/* Reset stopwatch */
+function reset(){
+    stop();
+    seconds = 0;
+    minutes = 0;
+    hours = 0;
+    document.getElementById("display").innerText = "00:00:00";
+}
+</script>
+
+</body>
+</html>
